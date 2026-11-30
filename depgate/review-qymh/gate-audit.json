@@ -1,0 +1,48 @@
+[
+  {
+    "action": "withheld",
+    "dst": "qymh-policy-test/ruoyi-auth",
+    "policy_names": [],
+    "port": 9200,
+    "protocol": "TCP",
+    "reason": "dependency_not_confirmed",
+    "src": "qymh-policy-test/redis",
+    "state": "excluded"
+  },
+  {
+    "action": "withheld",
+    "dst": "qymh-policy-test/ruoyi-system",
+    "policy_names": [],
+    "port": 9201,
+    "protocol": "TCP",
+    "reason": "dependency_not_confirmed",
+    "src": "qymh-policy-test/redis",
+    "state": "excluded"
+  },
+  {
+    "action": "generated",
+    "dst": "qymh-policy-test/ruoyi-system",
+    "policy_names": [
+      "qymh-policy-test/depgate-egress-864b74bd80eea3b63dd8",
+      "qymh-policy-test/depgate-ingress-864b74bd80eea3b63dd8"
+    ],
+    "port": 9201,
+    "protocol": "TCP",
+    "reason": "confirmed_with_resolved_selectors_and_port",
+    "src": "qymh-policy-test/ruoyi-auth",
+    "state": "confirmed"
+  },
+  {
+    "action": "generated",
+    "dst": "qymh-policy-test/ruoyi-auth",
+    "policy_names": [
+      "qymh-policy-test/depgate-egress-401e27eb05c9ad88e26e",
+      "qymh-policy-test/depgate-ingress-401e27eb05c9ad88e26e"
+    ],
+    "port": 9200,
+    "protocol": "TCP",
+    "reason": "confirmed_with_resolved_selectors_and_port",
+    "src": "qymh-policy-test/ruoyi-gateway",
+    "state": "confirmed"
+  }
+]

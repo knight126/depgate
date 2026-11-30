@@ -1,0 +1,293 @@
+{
+  "ambiguous_attributions": [],
+  "archived_evidence": [
+    {
+      "association_method": "trace_parent_socket_method_path_time",
+      "callee": "qymh-policy-test/ruoyi-auth",
+      "caller": "qymh-policy-test/ruoyi-gateway",
+      "complete": true,
+      "features": [
+        1.0,
+        1.0,
+        1.0,
+        0.9564817905426025
+      ],
+      "hard_reasons": [],
+      "log_time": 1793000794.392,
+      "network_id": "wire-19",
+      "network_time": 1793000794.174409,
+      "operation": "POST /login",
+      "outcome": "processed",
+      "request_id": "id-3",
+      "source": "ruoyi-auth-rasp-events.json#/1; native-scoped-l7.jsonl line 19; trace_parent_socket_method_path_time; end ruoyi-auth-rasp-events.json#/16"
+    },
+    {
+      "association_method": "peer_socket_method_path_time",
+      "callee": "qymh-policy-test/ruoyi-auth",
+      "caller": "qymh-policy-test/redis",
+      "complete": false,
+      "features": [
+        1.0,
+        0.0,
+        1.0,
+        0.9998100280761719
+      ],
+      "hard_reasons": [
+        "explicit_nonbusiness_operation"
+      ],
+      "log_time": 1793000797.873,
+      "network_id": "wire-16",
+      "network_time": 1793000797.87205,
+      "operation": "GET /actuator/health",
+      "outcome": "processed",
+      "request_id": "id-5",
+      "source": "ruoyi-auth-rasp-events.json#/17; native-scoped-l7.jsonl line 16; peer_socket_method_path_time; end ruoyi-auth-rasp-events.json#/19"
+    },
+    {
+      "association_method": "peer_socket_method_path_time",
+      "callee": "qymh-policy-test/ruoyi-system",
+      "caller": "qymh-policy-test/ruoyi-auth",
+      "complete": true,
+      "features": [
+        1.0,
+        1.0,
+        1.0,
+        0.961428165435791
+      ],
+      "hard_reasons": [],
+      "log_time": 1793000796.795,
+      "network_id": "wire-4",
+      "network_time": 1793000796.602141,
+      "operation": "GET /user/info/{username}",
+      "outcome": "processed",
+      "request_id": "id-7",
+      "source": "ruoyi-system-rasp-events.json#/1; native-scoped-l7.jsonl line 4; peer_socket_method_path_time; end ruoyi-system-rasp-events.json#/5"
+    },
+    {
+      "association_method": "peer_socket_method_path_time",
+      "callee": "qymh-policy-test/ruoyi-system",
+      "caller": "qymh-policy-test/redis",
+      "complete": false,
+      "features": [
+        1.0,
+        0.0,
+        1.0,
+        0.9997384071350097
+      ],
+      "hard_reasons": [
+        "explicit_nonbusiness_operation"
+      ],
+      "log_time": 1793000798.361,
+      "network_id": "wire-18",
+      "network_time": 1793000798.359692,
+      "operation": "GET /actuator/health",
+      "outcome": "processed",
+      "request_id": "id-9",
+      "source": "ruoyi-system-rasp-events.json#/6; native-scoped-l7.jsonl line 18; peer_socket_method_path_time; end ruoyi-system-rasp-events.json#/8"
+    }
+  ],
+  "logs": [],
+  "network": [
+    {
+      "count": 1,
+      "dst": "qymh-policy-test/ruoyi-gateway",
+      "id": "wire-2",
+      "port": 8080,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/ruoyi-ui",
+      "time": 1793000790.950044
+    },
+    {
+      "count": 1,
+      "dst": "qymh-policy-test/ruoyi-system",
+      "id": "wire-4",
+      "port": 9201,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/ruoyi-auth",
+      "time": 1793000796.602141
+    },
+    {
+      "count": 1,
+      "dst": "qymh-policy-test/ruoyi-gateway",
+      "id": "wire-10",
+      "port": 8080,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/ruoyi-ui",
+      "time": 1793000793.176814
+    },
+    {
+      "count": 1,
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "id": "wire-19",
+      "port": 9200,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/ruoyi-gateway",
+      "time": 1793000794.174409
+    },
+    {
+      "count": 1,
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "id": "wire-16",
+      "port": 9200,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/redis",
+      "time": 1793000797.87205
+    },
+    {
+      "count": 1,
+      "dst": "qymh-policy-test/ruoyi-system",
+      "id": "wire-18",
+      "port": 9201,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/redis",
+      "time": 1793000798.359692
+    }
+  ],
+  "operations": {
+    "qymh-policy-test/ruoyi-auth": {
+      "business": [
+        "POST /login"
+      ],
+      "nonbusiness": [
+        "GET /actuator/health"
+      ]
+    },
+    "qymh-policy-test/ruoyi-system": {
+      "business": [
+        "GET /user/info/{username}"
+      ],
+      "nonbusiness": [
+        "GET /actuator/health"
+      ]
+    }
+  },
+  "provenance": {
+    "adapter": "qymh-native",
+    "association_seconds": 5.0,
+    "capture_namespace": "qymh-policy-test",
+    "interval_seconds": [
+      1793000790.946972,
+      1793000798.6065
+    ],
+    "observation_unit": "physical TCP requests; missing-sequence taps retained unassociated",
+    "rasp_log_files": {
+      "mysql": null,
+      "nacos": null,
+      "redis": null,
+      "ruoyi-auth": "ruoyi-auth-rasp-events.json",
+      "ruoyi-gateway": null,
+      "ruoyi-system": "ruoyi-system-rasp-events.json",
+      "ruoyi-ui": null
+    },
+    "sha256": {
+      "SHA256.json": "00c55b64de5834188200629f0210089ffb661ce828f7d68d0e487c83c6b4ce6a",
+      "identity.json": "09dd58a467b54d1c5a0dba1a93755f166e205c9a3b7c4c06dae4fee8740f7246",
+      "native-scoped-l7.jsonl": "1f3e816853b026de137155ac4fbdd111cc9e6234245cdf316febd0bbf76d879d",
+      "operation-registry.json": "11df8a1140f7fd64a3cab0f2e3a4f5540ef8b4843222a20ec5aa5867ff2db3a6",
+      "ruoyi-auth-rasp-events.json": "eb99796d8db17e91d540c14ca9c2ee65dab245c25ae13f2259554b0b207fcdbb",
+      "ruoyi-system-rasp-events.json": "65093f5db9e954f32886acd5a68ed949dafeb6850591974067cf9541ba3b1708",
+      "windows.json": "3d1d97cd7f037a5799f22f18f98205779926a15adc3588d9a1e3656619b17596"
+    },
+    "skipped": [
+      {
+        "reason": "outside_tcp_request_scope",
+        "wire_line": 21
+      },
+      {
+        "reason": "outside_tcp_request_scope",
+        "wire_line": 22
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "qymh-policy-test/mysql",
+      "pod_ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "mysql"
+      }
+    },
+    {
+      "id": "qymh-policy-test/nacos",
+      "pod_ports": [
+        {
+          "port": 8848,
+          "protocol": "TCP"
+        },
+        {
+          "port": 9848,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "nacos"
+      }
+    },
+    {
+      "id": "qymh-policy-test/redis",
+      "pod_ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "redis"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-auth",
+      "pod_ports": [
+        {
+          "port": 9200,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-auth"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-gateway",
+      "pod_ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-gateway"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-system",
+      "pod_ports": [
+        {
+          "port": 9201,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-system"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-ui",
+      "pod_ports": [
+        {
+          "port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-ui"
+      }
+    }
+  ],
+  "window_id": "b1-t000"
+}

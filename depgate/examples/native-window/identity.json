@@ -1,0 +1,328 @@
+{
+  "pods": [
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-23T13:13:58Z",
+        "name": "pod-1",
+        "labels": {
+          "app": "mysql"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.7",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.7"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-23T13:13:34Z",
+        "name": "pod-2",
+        "labels": {
+          "app": "nacos"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.9",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.9"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-23T13:14:06Z",
+        "name": "pod-3",
+        "labels": {
+          "app": "redis"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.10",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.10"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-26T07:45:01Z",
+        "name": "pod-4",
+        "labels": {
+          "app": "ruoyi-auth"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.11",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.11"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-23T13:13:45Z",
+        "name": "pod-5",
+        "labels": {
+          "app": "ruoyi-gateway"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.12",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.12"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-26T07:45:32Z",
+        "name": "pod-6",
+        "labels": {
+          "app": "ruoyi-system"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.13",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.13"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "namespace": "qymh-policy-test",
+        "creationTimestamp": "2026-10-23T13:13:50Z",
+        "name": "pod-7",
+        "labels": {
+          "app": "ruoyi-ui"
+        }
+      },
+      "spec": {
+        "hostNetwork": false
+      },
+      "status": {
+        "podIP": "192.0.2.14",
+        "hostIP": "192.0.2.8",
+        "podIPs": [
+          {
+            "ip": "192.0.2.14"
+          }
+        ]
+      }
+    }
+  ],
+  "services": {
+    "items": [
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "mysql"
+        },
+        "spec": {
+          "clusterIP": "None",
+          "clusterIPs": [
+            "None"
+          ],
+          "selector": {
+            "app": "mysql"
+          },
+          "ports": [
+            {
+              "port": 3306,
+              "targetPort": 3306,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "nacos"
+        },
+        "spec": {
+          "clusterIP": "192.0.2.1",
+          "clusterIPs": [
+            "192.0.2.1"
+          ],
+          "selector": {
+            "app": "nacos"
+          },
+          "ports": [
+            {
+              "port": 8848,
+              "targetPort": 8848,
+              "protocol": "TCP"
+            },
+            {
+              "port": 9848,
+              "targetPort": 9848,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "redis"
+        },
+        "spec": {
+          "clusterIP": "192.0.2.2",
+          "clusterIPs": [
+            "192.0.2.2"
+          ],
+          "selector": {
+            "app": "redis"
+          },
+          "ports": [
+            {
+              "port": 6379,
+              "targetPort": 6379,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "ruoyi-auth"
+        },
+        "spec": {
+          "clusterIP": "192.0.2.3",
+          "clusterIPs": [
+            "192.0.2.3"
+          ],
+          "selector": {
+            "app": "ruoyi-auth"
+          },
+          "ports": [
+            {
+              "port": 9200,
+              "targetPort": 9200,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "ruoyi-gateway"
+        },
+        "spec": {
+          "clusterIP": "192.0.2.4",
+          "clusterIPs": [
+            "192.0.2.4"
+          ],
+          "selector": {
+            "app": "ruoyi-gateway"
+          },
+          "ports": [
+            {
+              "port": 8080,
+              "targetPort": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "ruoyi-system"
+        },
+        "spec": {
+          "clusterIP": "192.0.2.5",
+          "clusterIPs": [
+            "192.0.2.5"
+          ],
+          "selector": {
+            "app": "ruoyi-system"
+          },
+          "ports": [
+            {
+              "port": 9201,
+              "targetPort": 9201,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      },
+      {
+        "metadata": {
+          "namespace": "qymh-policy-test",
+          "creationTimestamp": "2026-08-17T06:29:19Z",
+          "name": "ruoyi-ui"
+        },
+        "spec": {
+          "clusterIP": "192.0.2.6",
+          "clusterIPs": [
+            "192.0.2.6"
+          ],
+          "selector": {
+            "app": "ruoyi-ui"
+          },
+          "ports": [
+            {
+              "port": 80,
+              "targetPort": 80,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

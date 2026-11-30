@@ -1,0 +1,103 @@
+{
+  "schema_version": "semantic-weights-v1",
+  "feature_order": [
+    "object",
+    "business",
+    "reachable",
+    "time"
+  ],
+  "weights": [
+    0.1333698290332621,
+    0.4245804157932281,
+    0.3071066181246498,
+    0.13494313704885996
+  ],
+  "theta_p": 0.0,
+  "theta_c": 0.95,
+  "training": {
+    "initial_loss": 0.8429773174769233,
+    "final_loss": 0.8307593525051132,
+    "final_data_loss": 0.819179626804614,
+    "iterations": 1000,
+    "prior_weights": [
+      0.15,
+      0.4,
+      0.3,
+      0.15
+    ],
+    "prior_strength": 10.0,
+    "training_kind": "prior_regularized",
+    "validation_metrics": {
+      "tp": 20,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "pending_positive": 0,
+      "pending_negative": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_confirmation_rate": 0.0,
+      "pending_rate": 0.5,
+      "coverage": 0.5,
+      "exclusion_precision": null
+    },
+    "min_precision": 0.95,
+    "split_mode": "single-application-temporal",
+    "generalization_scope": "single_application_temporal_pilot",
+    "train_metrics": {
+      "tp": 20,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "pending_positive": 0,
+      "pending_negative": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_confirmation_rate": 0.0,
+      "pending_rate": 0.5,
+      "coverage": 0.5,
+      "exclusion_precision": null
+    },
+    "trainable_samples": 40,
+    "score_kind": "constrained_evidence_score_not_calibrated_probability",
+    "data_kind": [
+      "real_controlled_single_application_fourdim_pilot",
+      "real_controlled_single_application_fourdim_pilot",
+      "real_controlled_single_application_fourdim_pilot"
+    ],
+    "files": [
+      {
+        "path": "data\\semantic\\qymh-fourdim-20261015\\native\\train.json",
+        "sha256": "c22ab86c6023e0f3a302e70db13e7463f6c201199e68c89fb90587247199e94f",
+        "samples": 40
+      },
+      {
+        "path": "data\\semantic\\qymh-fourdim-20261015\\native\\validation.json",
+        "sha256": "2dc02fb8b89d381018ac64a861850e8f3dd92ca120f1d96e5272885efb071500",
+        "samples": 40
+      },
+      {
+        "path": "data\\semantic\\qymh-fourdim-20261015\\native\\test.json",
+        "sha256": "c44d13f5fc791ca63118a5e44f007ced49f7ed7b29f8bfaafa2cb03498ad5f71",
+        "samples": 40
+      }
+    ],
+    "test_metrics": {
+      "tp": 20,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "pending_positive": 0,
+      "pending_negative": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_confirmation_rate": 0.0,
+      "pending_rate": 0.5,
+      "coverage": 0.5,
+      "exclusion_precision": null
+    }
+  }
+}

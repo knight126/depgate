@@ -1,0 +1,260 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>服务依赖审查 · b1-t000</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153334;background:#f3f5f1;font:16px/1.6 'Source Sans 3','Microsoft YaHei',sans-serif}
+main{max-width:1100px;margin:36px auto;padding:0 22px}header{padding:32px;color:#fff;background:#103f40;border-radius:12px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:12px 0}h2{font-size:21px;margin:0}header p{color:#d0e8df;margin:0}
+.metrics{display:flex;flex-wrap:wrap;background:white;margin:16px 0 32px;border:1px solid #d4dfd9;border-radius:9px}
+.metrics div{flex:1;min-width:90px;padding:14px 19px}.metrics strong{font:600 28px monospace}small{display:block;color:#516968}
+.bar,.pair,summary{display:flex;align-items:center;gap:18px}.bar{justify-content:space-between;margin:18px 0 12px}
+select{padding:6px 10px;font:inherit}.edge{background:#fff;border:1px solid #d4dfd9;border-radius:7px;margin-bottom:8px}
+summary{padding:14px;cursor:pointer}.pair{flex:1;flex-wrap:wrap}.pair b{color:#607e78}code{font-size:14px}
+.state{font-size:13px;border-radius:5px;padding:2px 9px}.confirmed{background:#daf4e8;color:#165041}
+.pending{background:#ffedc6;color:#754c00}.excluded{background:#eee6e6;color:#704848}.detail{font-size:13px;color:#54696b}
+section{padding:0 16px 12px;border-top:1px solid #ecf0ed}pre{font-size:13px;background:#eff4f1;padding:12px;overflow:auto;max-height:380px}
+a{color:#135d54}footer{margin:22px 0}.edge[hidden]{display:none}@media(max-width:700px){.edge>summary{flex-wrap:wrap;gap:10px}.pair{flex-basis:100%}.detail{margin-left:auto}}
+.scores{overflow:auto}table{border-collapse:collapse;font-size:14px}caption{text-align:left;color:#516968}
+th,td{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid #dde4df}
+</style><main><header>服务依赖发现系统<h1>依赖与门控审查</h1>
+<p>窗口 b1-t000 · 7 个服务 · 离线候选策略</p></header>
+<div class="metrics"><div><small>候选依赖</small><strong>5</strong></div><div><small>已确认</small><strong>2</strong></div><div><small>待判定</small><strong>1</strong></div><div><small>已排除</small><strong>2</strong></div><div><small>策略对象</small><strong>4</strong></div></div><div class="bar"><h2>候选依赖与判定依据</h2>
+<label>状态 <select id="filter"><option value="">全部</option><option value="confirmed">已确认</option><option value="pending">待判定</option><option value="excluded">已排除</option></select></label></div>
+<details class="edge" data-state="excluded"><summary>
+        <span class="pair"><span><strong>redis</strong><small>qymh-policy-test</small></span><b aria-label="调用">→</b><span><strong>ruoyi-auth</strong><small>qymh-policy-test</small></span></span>
+        <code>TCP / 9200</code><span class="state excluded">已排除</span>
+        <span class="detail">查看依据</span></summary><section><p>每条已关联证据均有明确排除原因。仅记录审查结论。</p>
+        <p>观测计数 1 · 关联记录 1 · 证据分数 无可评分记录</p>
+        <p>有可归属证据 1 · 缺少可归属证据或存在冲突 0</p><details><summary>排除依据</summary><pre>[
+  {
+    &quot;network_id&quot;: &quot;wire-16&quot;,
+    &quot;source&quot;: &quot;ruoyi-auth-rasp-events.json#/17; native-scoped-l7.jsonl line 16; peer_socket_method_path_time; end ruoyi-auth-rasp-events.json#/19&quot;,
+    &quot;hard_reasons&quot;: [
+      &quot;explicit_nonbusiness_operation&quot;
+    ]
+  }
+]</pre></details>
+        <div class='scores'><table><caption>逐条证据分量（最多显示 10 条）</caption><thead><tr><th>登记操作</th><th>对象</th><th>业务</th><th>到达</th><th>时间</th></tr></thead><tbody><tr><td>GET /actuator/health</td><td>1.000</td><td>0.000</td><td>1.000</td><td>1.000</td></tr></tbody></table></div>
+        <details><summary>证据、来源与规则名称</summary><pre>{
+  &quot;network_ids&quot;: [
+    &quot;wire-16&quot;
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;association_method&quot;: &quot;peer_socket_method_path_time&quot;,
+      &quot;callee&quot;: &quot;qymh-policy-test/ruoyi-auth&quot;,
+      &quot;caller&quot;: &quot;qymh-policy-test/redis&quot;,
+      &quot;complete&quot;: false,
+      &quot;features&quot;: [
+        1.0,
+        0.0,
+        1.0,
+        0.9998100280761719
+      ],
+      &quot;hard_reasons&quot;: [
+        &quot;explicit_nonbusiness_operation&quot;
+      ],
+      &quot;log_time&quot;: 1793000797.873,
+      &quot;network_id&quot;: &quot;wire-16&quot;,
+      &quot;network_time&quot;: 1793000797.87205,
+      &quot;operation&quot;: &quot;GET /actuator/health&quot;,
+      &quot;outcome&quot;: &quot;processed&quot;,
+      &quot;request_id&quot;: &quot;id-5&quot;,
+      &quot;source&quot;: &quot;ruoyi-auth-rasp-events.json#/17; native-scoped-l7.jsonl line 16; peer_socket_method_path_time; end ruoyi-auth-rasp-events.json#/19&quot;,
+      &quot;associated&quot;: true,
+      &quot;association&quot;: &quot;peer_socket_method_path_time&quot;,
+      &quot;ambiguous&quot;: false
+    }
+  ],
+  &quot;policy_names&quot;: []
+}</pre></details></section></details><details class="edge" data-state="excluded"><summary>
+        <span class="pair"><span><strong>redis</strong><small>qymh-policy-test</small></span><b aria-label="调用">→</b><span><strong>ruoyi-system</strong><small>qymh-policy-test</small></span></span>
+        <code>TCP / 9201</code><span class="state excluded">已排除</span>
+        <span class="detail">查看依据</span></summary><section><p>每条已关联证据均有明确排除原因。仅记录审查结论。</p>
+        <p>观测计数 1 · 关联记录 1 · 证据分数 无可评分记录</p>
+        <p>有可归属证据 1 · 缺少可归属证据或存在冲突 0</p><details><summary>排除依据</summary><pre>[
+  {
+    &quot;network_id&quot;: &quot;wire-18&quot;,
+    &quot;source&quot;: &quot;ruoyi-system-rasp-events.json#/6; native-scoped-l7.jsonl line 18; peer_socket_method_path_time; end ruoyi-system-rasp-events.json#/8&quot;,
+    &quot;hard_reasons&quot;: [
+      &quot;explicit_nonbusiness_operation&quot;
+    ]
+  }
+]</pre></details>
+        <div class='scores'><table><caption>逐条证据分量（最多显示 10 条）</caption><thead><tr><th>登记操作</th><th>对象</th><th>业务</th><th>到达</th><th>时间</th></tr></thead><tbody><tr><td>GET /actuator/health</td><td>1.000</td><td>0.000</td><td>1.000</td><td>1.000</td></tr></tbody></table></div>
+        <details><summary>证据、来源与规则名称</summary><pre>{
+  &quot;network_ids&quot;: [
+    &quot;wire-18&quot;
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;association_method&quot;: &quot;peer_socket_method_path_time&quot;,
+      &quot;callee&quot;: &quot;qymh-policy-test/ruoyi-system&quot;,
+      &quot;caller&quot;: &quot;qymh-policy-test/redis&quot;,
+      &quot;complete&quot;: false,
+      &quot;features&quot;: [
+        1.0,
+        0.0,
+        1.0,
+        0.9997384071350097
+      ],
+      &quot;hard_reasons&quot;: [
+        &quot;explicit_nonbusiness_operation&quot;
+      ],
+      &quot;log_time&quot;: 1793000798.361,
+      &quot;network_id&quot;: &quot;wire-18&quot;,
+      &quot;network_time&quot;: 1793000798.359692,
+      &quot;operation&quot;: &quot;GET /actuator/health&quot;,
+      &quot;outcome&quot;: &quot;processed&quot;,
+      &quot;request_id&quot;: &quot;id-9&quot;,
+      &quot;source&quot;: &quot;ruoyi-system-rasp-events.json#/6; native-scoped-l7.jsonl line 18; peer_socket_method_path_time; end ruoyi-system-rasp-events.json#/8&quot;,
+      &quot;associated&quot;: true,
+      &quot;association&quot;: &quot;peer_socket_method_path_time&quot;,
+      &quot;ambiguous&quot;: false
+    }
+  ],
+  &quot;policy_names&quot;: []
+}</pre></details></section></details><details class="edge" data-state="confirmed"><summary>
+        <span class="pair"><span><strong>ruoyi-auth</strong><small>qymh-policy-test</small></span><b aria-label="调用">→</b><span><strong>ruoyi-system</strong><small>qymh-policy-test</small></span></span>
+        <code>TCP / 9201</code><span class="state confirmed">已确认</span>
+        <span class="detail">查看依据</span></summary><section><p>完整业务证据达到确认阈值。已生成出站与入站策略。</p>
+        <p>观测计数 1 · 关联记录 1 · 证据分数 0.9948</p>
+        <p>有可归属证据 1 · 缺少可归属证据或存在冲突 0</p><p>确认依据 wire-4 · ruoyi-system-rasp-events.json#/1; native-scoped-l7.jsonl line 4; peer_socket_method_path_time; end ruoyi-system-rasp-events.json#/5 · 完整证据得分 0.9948 / 阈值 0.9500</p>
+        <div class='scores'><table><caption>逐条证据分量（最多显示 10 条）</caption><thead><tr><th>登记操作</th><th>对象</th><th>业务</th><th>到达</th><th>时间</th></tr></thead><tbody><tr><td>GET /user/info/{username}</td><td>1.000</td><td>1.000</td><td>1.000</td><td>0.961</td></tr></tbody></table></div>
+        <details><summary>证据、来源与规则名称</summary><pre>{
+  &quot;network_ids&quot;: [
+    &quot;wire-4&quot;
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;association_method&quot;: &quot;peer_socket_method_path_time&quot;,
+      &quot;callee&quot;: &quot;qymh-policy-test/ruoyi-system&quot;,
+      &quot;caller&quot;: &quot;qymh-policy-test/ruoyi-auth&quot;,
+      &quot;complete&quot;: true,
+      &quot;features&quot;: [
+        1.0,
+        1.0,
+        1.0,
+        0.961428165435791
+      ],
+      &quot;hard_reasons&quot;: [],
+      &quot;log_time&quot;: 1793000796.795,
+      &quot;network_id&quot;: &quot;wire-4&quot;,
+      &quot;network_time&quot;: 1793000796.602141,
+      &quot;operation&quot;: &quot;GET /user/info/{username}&quot;,
+      &quot;outcome&quot;: &quot;processed&quot;,
+      &quot;request_id&quot;: &quot;id-7&quot;,
+      &quot;source&quot;: &quot;ruoyi-system-rasp-events.json#/1; native-scoped-l7.jsonl line 4; peer_socket_method_path_time; end ruoyi-system-rasp-events.json#/5&quot;,
+      &quot;associated&quot;: true,
+      &quot;association&quot;: &quot;peer_socket_method_path_time&quot;,
+      &quot;ambiguous&quot;: false
+    }
+  ],
+  &quot;policy_names&quot;: [
+    &quot;qymh-policy-test/depgate-egress-864b74bd80eea3b63dd8&quot;,
+    &quot;qymh-policy-test/depgate-ingress-864b74bd80eea3b63dd8&quot;
+  ]
+}</pre></details></section></details><details class="edge" data-state="confirmed"><summary>
+        <span class="pair"><span><strong>ruoyi-gateway</strong><small>qymh-policy-test</small></span><b aria-label="调用">→</b><span><strong>ruoyi-auth</strong><small>qymh-policy-test</small></span></span>
+        <code>TCP / 9200</code><span class="state confirmed">已确认</span>
+        <span class="detail">查看依据</span></summary><section><p>完整业务证据达到确认阈值。已生成出站与入站策略。</p>
+        <p>观测计数 1 · 关联记录 1 · 证据分数 0.9941</p>
+        <p>有可归属证据 1 · 缺少可归属证据或存在冲突 0</p><p>确认依据 wire-19 · ruoyi-auth-rasp-events.json#/1; native-scoped-l7.jsonl line 19; trace_parent_socket_method_path_time; end ruoyi-auth-rasp-events.json#/16 · 完整证据得分 0.9941 / 阈值 0.9500</p>
+        <div class='scores'><table><caption>逐条证据分量（最多显示 10 条）</caption><thead><tr><th>登记操作</th><th>对象</th><th>业务</th><th>到达</th><th>时间</th></tr></thead><tbody><tr><td>POST /login</td><td>1.000</td><td>1.000</td><td>1.000</td><td>0.956</td></tr></tbody></table></div>
+        <details><summary>证据、来源与规则名称</summary><pre>{
+  &quot;network_ids&quot;: [
+    &quot;wire-19&quot;
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;association_method&quot;: &quot;trace_parent_socket_method_path_time&quot;,
+      &quot;callee&quot;: &quot;qymh-policy-test/ruoyi-auth&quot;,
+      &quot;caller&quot;: &quot;qymh-policy-test/ruoyi-gateway&quot;,
+      &quot;complete&quot;: true,
+      &quot;features&quot;: [
+        1.0,
+        1.0,
+        1.0,
+        0.9564817905426025
+      ],
+      &quot;hard_reasons&quot;: [],
+      &quot;log_time&quot;: 1793000794.392,
+      &quot;network_id&quot;: &quot;wire-19&quot;,
+      &quot;network_time&quot;: 1793000794.174409,
+      &quot;operation&quot;: &quot;POST /login&quot;,
+      &quot;outcome&quot;: &quot;processed&quot;,
+      &quot;request_id&quot;: &quot;id-3&quot;,
+      &quot;source&quot;: &quot;ruoyi-auth-rasp-events.json#/1; native-scoped-l7.jsonl line 19; trace_parent_socket_method_path_time; end ruoyi-auth-rasp-events.json#/16&quot;,
+      &quot;associated&quot;: true,
+      &quot;association&quot;: &quot;trace_parent_socket_method_path_time&quot;,
+      &quot;ambiguous&quot;: false
+    }
+  ],
+  &quot;policy_names&quot;: [
+    &quot;qymh-policy-test/depgate-egress-401e27eb05c9ad88e26e&quot;,
+    &quot;qymh-policy-test/depgate-ingress-401e27eb05c9ad88e26e&quot;
+  ]
+}</pre></details></section></details><details class="edge" data-state="pending"><summary>
+        <span class="pair"><span><strong>ruoyi-ui</strong><small>qymh-policy-test</small></span><b aria-label="调用">→</b><span><strong>ruoyi-gateway</strong><small>qymh-policy-test</small></span></span>
+        <code>TCP / 8080</code><span class="state pending">待判定</span>
+        <span class="detail">查看依据</span></summary><section><p>证据不足或归属尚有歧义。仅记录审查结论。</p>
+        <p>观测计数 2 · 关联记录 0 · 证据分数 无可评分记录</p>
+        <p>有可归属证据 0 · 缺少可归属证据或存在冲突 2</p><details><summary>覆盖不完整的观测</summary><pre>[
+  &quot;wire-10&quot;,
+  &quot;wire-2&quot;
+]</pre></details>
+        <p>本窗口没有可归属到这条边的业务日志。</p>
+        <details><summary>证据、来源与规则名称</summary><pre>{
+  &quot;network_ids&quot;: [
+    &quot;wire-10&quot;,
+    &quot;wire-2&quot;
+  ],
+  &quot;evidence&quot;: [],
+  &quot;policy_names&quot;: []
+}</pre></details></section></details>
+<details><summary>数据来源与关联诊断</summary><pre>{
+  &quot;unresolved_network&quot;: [],
+  &quot;unmatched_logs&quot;: [],
+  &quot;ambiguous_links&quot;: [],
+  &quot;ambiguous_attributions&quot;: [],
+  &quot;import&quot;: {
+    &quot;adapter&quot;: &quot;qymh-native&quot;,
+    &quot;association_seconds&quot;: 5.0,
+    &quot;capture_namespace&quot;: &quot;qymh-policy-test&quot;,
+    &quot;interval_seconds&quot;: [
+      1793000790.946972,
+      1793000798.6065
+    ],
+    &quot;observation_unit&quot;: &quot;physical TCP requests; missing-sequence taps retained unassociated&quot;,
+    &quot;rasp_log_files&quot;: {
+      &quot;mysql&quot;: null,
+      &quot;nacos&quot;: null,
+      &quot;redis&quot;: null,
+      &quot;ruoyi-auth&quot;: &quot;ruoyi-auth-rasp-events.json&quot;,
+      &quot;ruoyi-gateway&quot;: null,
+      &quot;ruoyi-system&quot;: &quot;ruoyi-system-rasp-events.json&quot;,
+      &quot;ruoyi-ui&quot;: null
+    },
+    &quot;sha256&quot;: {
+      &quot;SHA256.json&quot;: &quot;00c55b64de5834188200629f0210089ffb661ce828f7d68d0e487c83c6b4ce6a&quot;,
+      &quot;identity.json&quot;: &quot;09dd58a467b54d1c5a0dba1a93755f166e205c9a3b7c4c06dae4fee8740f7246&quot;,
+      &quot;native-scoped-l7.jsonl&quot;: &quot;1f3e816853b026de137155ac4fbdd111cc9e6234245cdf316febd0bbf76d879d&quot;,
+      &quot;operation-registry.json&quot;: &quot;11df8a1140f7fd64a3cab0f2e3a4f5540ef8b4843222a20ec5aa5867ff2db3a6&quot;,
+      &quot;ruoyi-auth-rasp-events.json&quot;: &quot;eb99796d8db17e91d540c14ca9c2ee65dab245c25ae13f2259554b0b207fcdbb&quot;,
+      &quot;ruoyi-system-rasp-events.json&quot;: &quot;65093f5db9e954f32886acd5a68ed949dafeb6850591974067cf9541ba3b1708&quot;,
+      &quot;windows.json&quot;: &quot;3d1d97cd7f037a5799f22f18f98205779926a15adc3588d9a1e3656619b17596&quot;
+    },
+    &quot;skipped&quot;: [
+      {
+        &quot;reason&quot;: &quot;outside_tcp_request_scope&quot;,
+        &quot;wire_line&quot;: 21
+      },
+      {
+        &quot;reason&quot;: &quot;outside_tcp_request_scope&quot;,
+        &quot;wire_line&quot;: 22
+      }
+    ]
+  }
+}</pre></details>
+<footer><a href="dependencies.json">确认依赖图</a> · <a href="evidence.json">完整证据</a> ·
+<a href="networkpolicies.json">Kubernetes 策略清单</a> · <a href="gate-audit.json">门控审计</a></footer>
+</main><script>document.querySelector('#filter').addEventListener('change',function(){for(const e of document.querySelectorAll('.edge'))e.hidden=Boolean(this.value&&this.value!==e.dataset.state)})</script></html>

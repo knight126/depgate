@@ -1,0 +1,109 @@
+{
+  "edges": [
+    {
+      "confidence": 0.994794995642176,
+      "dst": "qymh-policy-test/ruoyi-system",
+      "port": 9201,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/ruoyi-auth"
+    },
+    {
+      "confidence": 0.9941275162970693,
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "port": 9200,
+      "protocol": "TCP",
+      "src": "qymh-policy-test/ruoyi-gateway"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "qymh-policy-test/mysql",
+      "pod_ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "mysql"
+      }
+    },
+    {
+      "id": "qymh-policy-test/nacos",
+      "pod_ports": [
+        {
+          "port": 8848,
+          "protocol": "TCP"
+        },
+        {
+          "port": 9848,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "nacos"
+      }
+    },
+    {
+      "id": "qymh-policy-test/redis",
+      "pod_ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "redis"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-auth",
+      "pod_ports": [
+        {
+          "port": 9200,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-auth"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-gateway",
+      "pod_ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-gateway"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-system",
+      "pod_ports": [
+        {
+          "port": 9201,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-system"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-ui",
+      "pod_ports": [
+        {
+          "port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-ui"
+      }
+    }
+  ],
+  "window_id": "b1-t000"
+}

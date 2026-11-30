@@ -1,0 +1,64 @@
+{
+  "bundle_sha256": "edf4184a22a346f8446bb8aaa81799825aec92f25ecebc053502e61965f38235",
+  "candidates": 5,
+  "delta_seconds": 5.0,
+  "deployment_status": "offline_candidate",
+  "extra_logs_sha256": [],
+  "generated_edges": 2,
+  "model_sha256": "e681c46340c7b319429c0850f0405903b94a60c15175f7b41db4667299493de3",
+  "policy_objects": 4,
+  "provenance": {
+    "adapter": "qymh-native",
+    "association_seconds": 5.0,
+    "capture_namespace": "qymh-policy-test",
+    "interval_seconds": [
+      1793000790.946972,
+      1793000798.6065
+    ],
+    "observation_unit": "physical TCP requests; missing-sequence taps retained unassociated",
+    "rasp_log_files": {
+      "mysql": null,
+      "nacos": null,
+      "redis": null,
+      "ruoyi-auth": "ruoyi-auth-rasp-events.json",
+      "ruoyi-gateway": null,
+      "ruoyi-system": "ruoyi-system-rasp-events.json",
+      "ruoyi-ui": null
+    },
+    "sha256": {
+      "SHA256.json": "00c55b64de5834188200629f0210089ffb661ce828f7d68d0e487c83c6b4ce6a",
+      "identity.json": "09dd58a467b54d1c5a0dba1a93755f166e205c9a3b7c4c06dae4fee8740f7246",
+      "native-scoped-l7.jsonl": "1f3e816853b026de137155ac4fbdd111cc9e6234245cdf316febd0bbf76d879d",
+      "operation-registry.json": "11df8a1140f7fd64a3cab0f2e3a4f5540ef8b4843222a20ec5aa5867ff2db3a6",
+      "ruoyi-auth-rasp-events.json": "eb99796d8db17e91d540c14ca9c2ee65dab245c25ae13f2259554b0b207fcdbb",
+      "ruoyi-system-rasp-events.json": "65093f5db9e954f32886acd5a68ed949dafeb6850591974067cf9541ba3b1708",
+      "windows.json": "3d1d97cd7f037a5799f22f18f98205779926a15adc3588d9a1e3656619b17596"
+    },
+    "skipped": [
+      {
+        "reason": "outside_tcp_request_scope",
+        "wire_line": 21
+      },
+      {
+        "reason": "outside_tcp_request_scope",
+        "wire_line": 22
+      }
+    ]
+  },
+  "services": 7,
+  "states": {
+    "confirmed": 2,
+    "excluded": 2,
+    "pending": 1
+  },
+  "theta_c": 0.95,
+  "theta_p": 0.0,
+  "version": "1.0.2",
+  "weights": [
+    0.1333698290332621,
+    0.4245804157932281,
+    0.3071066181246498,
+    0.13494313704885996
+  ],
+  "window_id": "b1-t000"
+}

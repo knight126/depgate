@@ -1,0 +1,4 @@
+# Preserve capture checksums and byte-for-byte report fixtures across platforms.
+*.json -text
+*.jsonl -text
+*.html -text

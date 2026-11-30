@@ -1,0 +1,21 @@
+{
+  "window_id": "orders-demo-01",
+  "provenance": {"adapter": "normalized-events", "scope": "合成教学样例，含一次低频调用、健康检查和缺日志的同服务另一端口"},
+  "services": [
+    {"id": "retail/portal", "selector": {"app": "portal"}, "pod_ports": []},
+    {"id": "orders/api", "selector": {"app": "orders"}, "pod_ports": [
+      {"protocol": "TCP", "port": 8080}, {"protocol": "TCP", "port": 9090}]},
+    {"id": "orders/monitor", "selector": {"app": "monitor"}, "pod_ports": []}
+  ],
+  "identities": [{"endpoint": "pod:portal-1", "service": "retail/portal", "start": 100, "end": 200}],
+  "operations": {"orders/api": {"business": ["orders.read", "orders.export"], "nonbusiness": ["health"]}},
+  "network": [
+    {"id": "net-01", "src_endpoint": "pod:portal-1", "dst": "orders/api", "protocol": "TCP", "port": 8080, "time": 101, "request_id": "r-01"},
+    {"id": "net-02", "src": "orders/monitor", "dst": "orders/api", "protocol": "TCP", "port": 8080, "time": 104, "request_id": "r-02"},
+    {"id": "net-03", "src": "retail/portal", "dst": "orders/api", "protocol": "TCP", "port": 9090, "time": 110, "request_id": "r-03"}
+  ],
+  "logs": [
+    {"id": "log-01", "caller": "retail/portal", "callee": "orders/api", "time": 101.1, "request_id": "r-01", "operation": "orders.read", "outcome": "processed", "source": "orders-demo/access#1"},
+    {"id": "log-02", "caller": "orders/monitor", "callee": "orders/api", "time": 104.1, "request_id": "r-02", "operation": "health", "outcome": "success", "source": "orders-demo/access#2"}
+  ]
+}

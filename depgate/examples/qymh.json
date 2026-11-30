@@ -1,0 +1,201 @@
+{
+  "window_id": "b1-t000",
+  "services": [
+    {
+      "id": "qymh-policy-test/mysql",
+      "selector": {
+        "app": "mysql"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 3306
+        }
+      ]
+    },
+    {
+      "id": "qymh-policy-test/nacos",
+      "selector": {
+        "app": "nacos"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 8848
+        },
+        {
+          "protocol": "TCP",
+          "port": 9848
+        }
+      ]
+    },
+    {
+      "id": "qymh-policy-test/redis",
+      "selector": {
+        "app": "redis"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 6379
+        }
+      ]
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-auth",
+      "selector": {
+        "app": "ruoyi-auth"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 9200
+        }
+      ]
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-gateway",
+      "selector": {
+        "app": "ruoyi-gateway"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 8080
+        }
+      ]
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-system",
+      "selector": {
+        "app": "ruoyi-system"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 9201
+        }
+      ]
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-ui",
+      "selector": {
+        "app": "ruoyi-ui"
+      },
+      "pod_ports": [
+        {
+          "protocol": "TCP",
+          "port": 80
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "id": "rpc-0",
+      "src": "qymh-policy-test/ruoyi-gateway",
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "protocol": "TCP",
+      "port": 9200,
+      "count": 1
+    },
+    {
+      "id": "rpc-1",
+      "src": "qymh-policy-test/ruoyi-auth",
+      "dst": "qymh-policy-test/ruoyi-system",
+      "protocol": "TCP",
+      "port": 9201,
+      "count": 1
+    },
+    {
+      "id": "rpc-2",
+      "src": "qymh-policy-test/redis",
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "protocol": "TCP",
+      "port": 9200,
+      "count": 1
+    },
+    {
+      "id": "rpc-3",
+      "src": "qymh-policy-test/redis",
+      "dst": "qymh-policy-test/ruoyi-system",
+      "protocol": "TCP",
+      "port": 9201,
+      "count": 1
+    }
+  ],
+  "logs": [],
+  "operations": {},
+  "archived_evidence": [
+    {
+      "network_id": "rpc-0",
+      "request_id": "b29a5bc584fb4174b3e0bb7e6075f12e",
+      "features": [
+        1.0,
+        1.0,
+        1.0,
+        0.9565736293792725
+      ],
+      "hard_reasons": [],
+      "complete": true,
+      "source": "evaluation/ours-association-audit.json#/0 (trace_parent_socket_path_unique_rpc)"
+    },
+    {
+      "network_id": "rpc-2",
+      "request_id": "fc6c9944958e49b88755603ba88126d3",
+      "features": [
+        1.0,
+        0.0,
+        1.0,
+        0.9999104022979737
+      ],
+      "hard_reasons": [
+        "explicit_nonbusiness_operation"
+      ],
+      "complete": false,
+      "source": "evaluation/ours-association-audit.json#/1 (exact_socket_path_time)"
+    },
+    {
+      "network_id": "rpc-1",
+      "request_id": "fea0d9aa56914eb4a566d86a6618b422",
+      "features": [
+        1.0,
+        1.0,
+        1.0,
+        0.9615004062652588
+      ],
+      "hard_reasons": [],
+      "complete": true,
+      "source": "evaluation/ours-association-audit.json#/2 (exact_socket_path_time)"
+    },
+    {
+      "network_id": "rpc-3",
+      "request_id": "ec4a3e11d26a4c1992fe1be634774479",
+      "features": [
+        1.0,
+        0.0,
+        1.0,
+        0.9998355865478515
+      ],
+      "hard_reasons": [
+        "explicit_nonbusiness_operation"
+      ],
+      "complete": false,
+      "source": "evaluation/ours-association-audit.json#/3 (exact_socket_path_time)"
+    }
+  ],
+  "provenance": {
+    "adapter": "qymh-archive",
+    "sha256": {
+      "evaluation/SHA256.json": "6b08130d2bed61b636cae8052d6cd651ebd3ebff8214b75dc155e1d83a3fe5b0",
+      "evaluation/network-only-ablation.json": "5a161605d41a06a852fbe94d82d5869d28f2cd69344f6ccbac205e974104e3c8",
+      "batch-1/SHA256.json": "a5e716481d15ae3579feb2b943b98cf4fa49e4282272de2e66ec5f40c7e6040b",
+      "batch-1/identity.json": "7a44036a1f15c4103117447351fa33782f5af6af5df106cf2d76dba76cb4920f",
+      "evaluation/ours-association-audit.json": "baf4c0f14a3cca3b628d475ac6083d80b2c223bab6e427d8f1a35c55658474ad"
+    },
+    "skipped": [],
+    "observation_unit": "deduplicated_rpc_count",
+    "scope": "archive experiment candidate edges in a single observation window",
+    "association": "replayed archived log/network association features"
+  }
+}

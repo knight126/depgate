@@ -1,0 +1,18 @@
+{
+  "ruoyi-auth": {
+    "business": [
+      "POST /login"
+    ],
+    "nonbusiness": [
+      "GET /actuator/health"
+    ]
+  },
+  "ruoyi-system": {
+    "business": [
+      "GET /user/info/{username}"
+    ],
+    "nonbusiness": [
+      "GET /actuator/health"
+    ]
+  }
+}

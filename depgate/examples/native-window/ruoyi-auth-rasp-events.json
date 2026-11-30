@@ -1,0 +1,228 @@
+[
+  {
+    "rasp_event": {
+      "operation": "native_library_load"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000794386
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "request_start"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000794392,
+      "request_start_time": "2026-10-26T07:46:34.386Z"
+    },
+    "environment": {
+      "host_id": "pod-4"
+    },
+    "correlation": {
+      "request_id": "id-3",
+      "trace_id": "id-1",
+      "span_id": "id-4",
+      "parent_span_id": "id-2"
+    },
+    "request": {
+      "method": "post",
+      "server_port": 9200,
+      "path": "/login"
+    },
+    "identity": {
+      "client_ip": "192.0.2.15",
+      "client_port": 52856
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "file_write"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000794502
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "file_read"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000795393
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "file_read"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000795597
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "file_read"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000796484
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "file_write"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000796487
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000796588
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "outbound_request"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000796590
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000796596
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797469
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797471
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797472
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797473
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "dns_lookup"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797474
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "response_write"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797608
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "request_end"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797611,
+      "request_start_time": "2026-10-26T07:46:34.386Z"
+    },
+    "environment": {
+      "host_id": "pod-4"
+    },
+    "correlation": {
+      "request_id": "id-3",
+      "trace_id": "id-1",
+      "span_id": "id-4",
+      "parent_span_id": "id-2"
+    },
+    "request": {
+      "method": "post",
+      "server_port": 9200,
+      "path": "/login"
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "request_start"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000797873,
+      "request_start_time": "2026-10-26T07:46:37.873Z"
+    },
+    "environment": {
+      "host_id": "pod-4"
+    },
+    "correlation": {
+      "request_id": "id-5",
+      "trace_id": "id-5",
+      "span_id": "id-6"
+    },
+    "request": {
+      "method": "get",
+      "server_port": 9200,
+      "path": "/actuator/health"
+    },
+    "identity": {
+      "client_ip": "192.0.2.10",
+      "client_port": 44311
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "response_write"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000798069
+    }
+  },
+  {
+    "rasp_event": {
+      "operation": "request_end"
+    },
+    "time": {
+      "event_time_unix_ms": 1793000798072,
+      "request_start_time": "2026-10-26T07:46:37.873Z"
+    },
+    "environment": {
+      "host_id": "pod-4"
+    },
+    "correlation": {
+      "request_id": "id-5",
+      "trace_id": "id-5",
+      "span_id": "id-6"
+    },
+    "request": {
+      "method": "get",
+      "server_port": 9200,
+      "path": "/actuator/health"
+    }
+  }
+]

@@ -1,0 +1,202 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "depgate/destination-service": "qymh-policy-test/ruoyi-auth",
+          "depgate/source-service": "qymh-policy-test/ruoyi-gateway"
+        },
+        "labels": {
+          "app.kubernetes.io/managed-by": "depgate"
+        },
+        "name": "depgate-egress-401e27eb05c9ad88e26e",
+        "namespace": "qymh-policy-test"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 9200,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "qymh-policy-test"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "ruoyi-auth"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "ruoyi-gateway"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "depgate/destination-service": "qymh-policy-test/ruoyi-system",
+          "depgate/source-service": "qymh-policy-test/ruoyi-auth"
+        },
+        "labels": {
+          "app.kubernetes.io/managed-by": "depgate"
+        },
+        "name": "depgate-egress-864b74bd80eea3b63dd8",
+        "namespace": "qymh-policy-test"
+      },
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 9201,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "qymh-policy-test"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "ruoyi-system"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "ruoyi-auth"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "depgate/destination-service": "qymh-policy-test/ruoyi-auth",
+          "depgate/source-service": "qymh-policy-test/ruoyi-gateway"
+        },
+        "labels": {
+          "app.kubernetes.io/managed-by": "depgate"
+        },
+        "name": "depgate-ingress-401e27eb05c9ad88e26e",
+        "namespace": "qymh-policy-test"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "qymh-policy-test"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "ruoyi-gateway"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9200,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "ruoyi-auth"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "annotations": {
+          "depgate/destination-service": "qymh-policy-test/ruoyi-system",
+          "depgate/source-service": "qymh-policy-test/ruoyi-auth"
+        },
+        "labels": {
+          "app.kubernetes.io/managed-by": "depgate"
+        },
+        "name": "depgate-ingress-864b74bd80eea3b63dd8",
+        "namespace": "qymh-policy-test"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "qymh-policy-test"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "ruoyi-auth"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 9201,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app": "ruoyi-system"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    }
+  ],
+  "kind": "List"
+}

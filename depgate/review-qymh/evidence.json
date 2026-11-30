@@ -1,0 +1,267 @@
+{
+  "diagnostics": {
+    "ambiguous_attributions": [],
+    "ambiguous_links": [],
+    "unmatched_logs": [],
+    "unresolved_network": []
+  },
+  "edges": [
+    {
+      "associated_count": 1,
+      "complete_score": null,
+      "confidence": null,
+      "conflicts": [],
+      "count": 1,
+      "covered_count": 1,
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "evidence": [
+        {
+          "ambiguous": false,
+          "associated": true,
+          "association": "archived",
+          "complete": false,
+          "features": [
+            1.0,
+            0.0,
+            1.0,
+            0.9999104022979737
+          ],
+          "hard_reasons": [
+            "explicit_nonbusiness_operation"
+          ],
+          "network_id": "rpc-2",
+          "request_id": "fc6c9944958e49b88755603ba88126d3",
+          "source": "evaluation/ours-association-audit.json#/1 (exact_socket_path_time)"
+        }
+      ],
+      "network_ids": [
+        "rpc-2"
+      ],
+      "port": 9200,
+      "protocol": "TCP",
+      "reason": "all_associated_records_hard_excluded",
+      "src": "qymh-policy-test/redis",
+      "state": "excluded",
+      "uncovered_count": 0,
+      "uncovered_network_ids": [],
+      "usable_count": 0
+    },
+    {
+      "associated_count": 1,
+      "complete_score": null,
+      "confidence": null,
+      "conflicts": [],
+      "count": 1,
+      "covered_count": 1,
+      "dst": "qymh-policy-test/ruoyi-system",
+      "evidence": [
+        {
+          "ambiguous": false,
+          "associated": true,
+          "association": "archived",
+          "complete": false,
+          "features": [
+            1.0,
+            0.0,
+            1.0,
+            0.9998355865478515
+          ],
+          "hard_reasons": [
+            "explicit_nonbusiness_operation"
+          ],
+          "network_id": "rpc-3",
+          "request_id": "ec4a3e11d26a4c1992fe1be634774479",
+          "source": "evaluation/ours-association-audit.json#/3 (exact_socket_path_time)"
+        }
+      ],
+      "network_ids": [
+        "rpc-3"
+      ],
+      "port": 9201,
+      "protocol": "TCP",
+      "reason": "all_associated_records_hard_excluded",
+      "src": "qymh-policy-test/redis",
+      "state": "excluded",
+      "uncovered_count": 0,
+      "uncovered_network_ids": [],
+      "usable_count": 0
+    },
+    {
+      "associated_count": 1,
+      "complete_score": 0.9948047440463273,
+      "confidence": 0.9948047440463273,
+      "confirming_source": {
+        "network_id": "rpc-1",
+        "request_id": "fea0d9aa56914eb4a566d86a6618b422",
+        "source": "evaluation/ours-association-audit.json#/2 (exact_socket_path_time)"
+      },
+      "conflicts": [],
+      "count": 1,
+      "covered_count": 1,
+      "dst": "qymh-policy-test/ruoyi-system",
+      "evidence": [
+        {
+          "ambiguous": false,
+          "associated": true,
+          "association": "archived",
+          "complete": true,
+          "features": [
+            1.0,
+            1.0,
+            1.0,
+            0.9615004062652588
+          ],
+          "hard_reasons": [],
+          "network_id": "rpc-1",
+          "request_id": "fea0d9aa56914eb4a566d86a6618b422",
+          "source": "evaluation/ours-association-audit.json#/2 (exact_socket_path_time)"
+        }
+      ],
+      "network_ids": [
+        "rpc-1"
+      ],
+      "port": 9201,
+      "protocol": "TCP",
+      "reason": "complete_business_evidence_above_threshold",
+      "src": "qymh-policy-test/ruoyi-auth",
+      "state": "confirmed",
+      "uncovered_count": 0,
+      "uncovered_network_ids": [],
+      "usable_count": 1
+    },
+    {
+      "associated_count": 1,
+      "complete_score": 0.9941399093177925,
+      "confidence": 0.9941399093177925,
+      "confirming_source": {
+        "network_id": "rpc-0",
+        "request_id": "b29a5bc584fb4174b3e0bb7e6075f12e",
+        "source": "evaluation/ours-association-audit.json#/0 (trace_parent_socket_path_unique_rpc)"
+      },
+      "conflicts": [],
+      "count": 1,
+      "covered_count": 1,
+      "dst": "qymh-policy-test/ruoyi-auth",
+      "evidence": [
+        {
+          "ambiguous": false,
+          "associated": true,
+          "association": "archived",
+          "complete": true,
+          "features": [
+            1.0,
+            1.0,
+            1.0,
+            0.9565736293792725
+          ],
+          "hard_reasons": [],
+          "network_id": "rpc-0",
+          "request_id": "b29a5bc584fb4174b3e0bb7e6075f12e",
+          "source": "evaluation/ours-association-audit.json#/0 (trace_parent_socket_path_unique_rpc)"
+        }
+      ],
+      "network_ids": [
+        "rpc-0"
+      ],
+      "port": 9200,
+      "protocol": "TCP",
+      "reason": "complete_business_evidence_above_threshold",
+      "src": "qymh-policy-test/ruoyi-gateway",
+      "state": "confirmed",
+      "uncovered_count": 0,
+      "uncovered_network_ids": [],
+      "usable_count": 1
+    }
+  ],
+  "nodes": [
+    {
+      "id": "qymh-policy-test/mysql",
+      "pod_ports": [
+        {
+          "port": 3306,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "mysql"
+      }
+    },
+    {
+      "id": "qymh-policy-test/nacos",
+      "pod_ports": [
+        {
+          "port": 8848,
+          "protocol": "TCP"
+        },
+        {
+          "port": 9848,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "nacos"
+      }
+    },
+    {
+      "id": "qymh-policy-test/redis",
+      "pod_ports": [
+        {
+          "port": 6379,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "redis"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-auth",
+      "pod_ports": [
+        {
+          "port": 9200,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-auth"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-gateway",
+      "pod_ports": [
+        {
+          "port": 8080,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-gateway"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-system",
+      "pod_ports": [
+        {
+          "port": 9201,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-system"
+      }
+    },
+    {
+      "id": "qymh-policy-test/ruoyi-ui",
+      "pod_ports": [
+        {
+          "port": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "selector": {
+        "app": "ruoyi-ui"
+      }
+    }
+  ],
+  "window_id": "b1-t000"
+}

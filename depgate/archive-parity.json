@@ -1,0 +1,35 @@
+{
+  "status": "matched",
+  "windows": 1000,
+  "observed_edge_windows": 4000,
+  "reference_edge_windows": 4000,
+  "distinct_edge_keys": 4,
+  "state_counts": {
+    "confirmed": 2000,
+    "excluded": 2000
+  },
+  "matching_fields": {
+    "reason": 4000,
+    "score": 4000,
+    "state": 4000
+  },
+  "missing_or_extra_keys": 0,
+  "first_mismatches": [],
+  "sha256": {
+    "batch-1/SHA256.json": "a5e716481d15ae3579feb2b943b98cf4fa49e4282272de2e66ec5f40c7e6040b",
+    "batch-1/identity.json": "7a44036a1f15c4103117447351fa33782f5af6af5df106cf2d76dba76cb4920f",
+    "batch-2/SHA256.json": "649857a7c0fe6cc97def8409e84fe80e44fe069e2caf1a0b688b07bcb02e0fef",
+    "batch-2/identity.json": "0fb5baa8676497ae0c798a4a3545470306f188a5f82dc327a5b7a31cba519a5c",
+    "batch-3/SHA256.json": "6af26cb4cdf210d4f3ffb0ed1a88958b8209995331715f128741619731030e6b",
+    "batch-3/identity.json": "f05537bff3c0431562080636233cc76615c3d614bd97f3d2187439635e9c3b47",
+    "batch-4/SHA256.json": "5124bfd5b90c210517686dfd61a7c4690fb382aea6d5f1d4d4788f7b269bdce2",
+    "batch-4/identity.json": "0fb5baa8676497ae0c798a4a3545470306f188a5f82dc327a5b7a31cba519a5c",
+    "batch-5/SHA256.json": "860ea4b77f24040368b30490138219e26a47de484136ccd33aa627f7bf0140b0",
+    "batch-5/identity.json": "bf44694a44b3c7031727b71aa3df515af0e1a30fa491fe96a7b7baf3622d932c",
+    "evaluation/SHA256.json": "6b08130d2bed61b636cae8052d6cd651ebd3ebff8214b75dc155e1d83a3fe5b0",
+    "evaluation/network-only-ablation.json": "5a161605d41a06a852fbe94d82d5869d28f2cd69344f6ccbac205e974104e3c8",
+    "evaluation/ours-association-audit.json": "baf4c0f14a3cca3b628d475ac6083d80b2c223bab6e427d8f1a35c55658474ad",
+    "evaluation/ours-predictions.json": "89b52335bf1a1b764e2ff786c362c8a6a5b7bc134d6a341f011aecbc3625fcf3",
+    "model.json": "e681c46340c7b319429c0850f0405903b94a60c15175f7b41db4667299493de3"
+  }
+}
